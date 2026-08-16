@@ -1,0 +1,1154 @@
+<meta charset="UTF-8">
+<title>英語能力自我評測 · Learner Self-Assessment</title>
+<style>
+  :root {
+    color-scheme: light;
+    --page: #f9f9f7;
+    --surface: #fcfcfb;
+    --surface-raised: #ffffff;
+    --text-primary: #0b0b0b;
+    --text-secondary: #52514e;
+    --text-muted: #898781;
+    --grid: #e1e0d9;
+    --axis-line: #c3c2b7;
+    --border: rgba(11,11,11,0.10);
+    --series-1: #2a78d6;
+    --series-2: #008300;
+    --series-3: #e87ba4;
+    --series-4: #eda100;
+    --series-5: #1baf7a;
+    --series-6: #eb6834;
+    --series-7: #4a3aa7;
+    --series-8: #e34948;
+    --danger: #d03b3b;
+    --danger-tint: rgba(208,59,59,0.10);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --page: #0d0d0d;
+      --surface: #1a1a19;
+      --surface-raised: #202220;
+      --text-primary: #ffffff;
+      --text-secondary: #c3c2b7;
+      --text-muted: #8f8d86;
+      --grid: #2c2c2a;
+      --axis-line: #3a3a37;
+      --border: rgba(255,255,255,0.12);
+      --series-1: #3987e5;
+      --series-2: #1c9a4b;
+      --series-3: #d55181;
+      --series-4: #c98500;
+      --series-5: #199e70;
+      --series-6: #d95926;
+      --series-7: #9085e9;
+      --series-8: #e66767;
+      --danger: #e66767;
+      --danger-tint: rgba(230,103,103,0.14);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page: #0d0d0d;
+    --surface: #1a1a19;
+    --surface-raised: #202220;
+    --text-primary: #ffffff;
+    --text-secondary: #c3c2b7;
+    --text-muted: #8f8d86;
+    --grid: #2c2c2a;
+    --axis-line: #3a3a37;
+    --border: rgba(255,255,255,0.12);
+    --series-1: #3987e5;
+    --series-2: #1c9a4b;
+    --series-3: #d55181;
+    --series-4: #c98500;
+    --series-5: #199e70;
+    --series-6: #d95926;
+    --series-7: #9085e9;
+    --series-8: #e66767;
+    --danger: #e66767;
+    --danger-tint: rgba(230,103,103,0.14);
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --page: #f9f9f7;
+    --surface: #fcfcfb;
+    --surface-raised: #ffffff;
+    --text-primary: #0b0b0b;
+    --text-secondary: #52514e;
+    --text-muted: #898781;
+    --grid: #e1e0d9;
+    --axis-line: #c3c2b7;
+    --border: rgba(11,11,11,0.10);
+    --series-1: #2a78d6;
+    --series-2: #008300;
+    --series-3: #e87ba4;
+    --series-4: #eda100;
+    --series-5: #1baf7a;
+    --series-6: #eb6834;
+    --series-7: #4a3aa7;
+    --series-8: #e34948;
+    --danger: #d03b3b;
+    --danger-tint: rgba(208,59,59,0.10);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--text-primary);
+    font-family: system-ui, -apple-system, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+  .app-shell {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 20px 20px 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 100%;
+  }
+
+  .app-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .app-header h1 { font-size: 1.15rem; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
+  .icon-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; flex: none;
+    border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface-raised); font-size: 1rem;
+  }
+  .icon-btn:hover { background: var(--grid); }
+
+  .progress-track {
+    height: 6px; border-radius: 3px; background: var(--grid); overflow: hidden;
+  }
+  .progress-fill { height: 100%; background: var(--series-1); border-radius: 3px; }
+  .progress-label { font-size: 0.72rem; color: var(--text-muted); margin-top: 4px; }
+
+  .panel {
+    background: var(--surface-raised);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .field-label {
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--text-muted);
+  }
+  .step-title { font-size: 1.15rem; font-weight: 700; margin: 0; }
+  .step-desc { font-size: 0.88rem; color: var(--text-secondary); margin: 0; }
+  .hint { font-size: 0.75rem; color: var(--text-muted); }
+
+  .text-input, select {
+    width: 100%; padding: 9px 10px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text-primary);
+  }
+  textarea.text-input { resize: vertical; font-family: inherit; }
+
+  .ghost-btn {
+    padding: 9px 14px; border-radius: 8px; border: 1px solid var(--border);
+    background: transparent; color: var(--text-secondary); font-size: 0.85rem;
+  }
+  .ghost-btn:hover { background: var(--grid); color: var(--text-primary); }
+  .primary-btn {
+    padding: 10px 18px; border-radius: 8px; border: 1px solid var(--series-1);
+    background: var(--series-1); color: #fff; font-size: 0.9rem; font-weight: 600;
+  }
+  .primary-btn:hover { opacity: 0.9; }
+  .primary-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .nav-row { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+  .nav-row .spacer { flex: 1; }
+
+  .option-grid { display: flex; flex-direction: column; gap: 8px; }
+  .option-card {
+    display: flex; flex-direction: column; gap: 2px; text-align: left;
+    padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text-primary);
+  }
+  .option-card:hover { border-color: var(--axis-line); }
+  .option-card.selected { border-color: var(--series-1); background: color-mix(in srgb, var(--series-1) 10%, var(--surface)); }
+  .option-title { font-weight: 600; font-size: 0.92rem; }
+  .option-desc { font-size: 0.78rem; color: var(--text-muted); }
+
+  .check-list { display: flex; flex-direction: column; gap: 2px; }
+  .check-row {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 9px 8px; border-radius: 8px; font-size: 0.86rem; cursor: pointer;
+  }
+  .check-row:hover { background: var(--surface); }
+  .check-row input { accent-color: var(--series-1); margin-top: 3px; flex: none; }
+
+  .band-group { display: flex; flex-direction: column; gap: 2px; margin-bottom: 10px; }
+  .band-tag {
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; color: var(--series-1);
+    margin: 6px 0 2px 8px;
+  }
+
+  .rating-block { display: flex; flex-direction: column; gap: 6px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .rating-block:last-child { border-bottom: none; }
+  .rating-label { font-size: 0.85rem; font-weight: 600; }
+  .rating-scale { display: flex; gap: 6px; }
+  .rating-btn {
+    flex: 1; padding: 7px 0; text-align: center; border-radius: 7px;
+    border: 1px solid var(--border); background: var(--surface); font-size: 0.8rem;
+  }
+  .rating-btn.selected { border-color: var(--series-1); background: var(--series-1); color: #fff; font-weight: 600; }
+  .rating-caption { display: flex; justify-content: space-between; font-size: 0.68rem; color: var(--text-muted); }
+
+  .select-row { display: flex; flex-direction: column; gap: 6px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .select-row:last-child { border-bottom: none; }
+  .select-row .field-label { text-transform: none; letter-spacing: 0; font-size: 0.85rem; font-weight: 600; color: var(--text-primary); }
+
+  .prompt-list { display: flex; flex-direction: column; gap: 8px; }
+  .prompt-item {
+    padding: 10px 12px; border-radius: 8px; background: var(--surface);
+    border: 1px solid var(--border); font-size: 0.86rem;
+  }
+  .prompt-num { color: var(--series-1); font-weight: 700; margin-right: 4px; }
+
+  .slider-block { display: flex; flex-direction: column; gap: 6px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .slider-block:last-child { border-bottom: none; }
+  .slider-head { display: flex; justify-content: space-between; align-items: baseline; }
+  .slider-name { font-weight: 700; font-size: 0.92rem; }
+  .slider-value { font-variant-numeric: tabular-nums; color: var(--series-1); font-weight: 700; }
+  input[type="range"] { width: 100%; accent-color: var(--series-1); }
+  .band-text { font-size: 0.82rem; color: var(--text-secondary); background: var(--surface); border-radius: 8px; padding: 8px 10px; }
+
+  .score-table { display: flex; flex-direction: column; gap: 4px; }
+  .score-row { display: flex; justify-content: space-between; font-size: 0.88rem; padding: 4px 2px; }
+  .score-row .name { font-weight: 600; }
+  .score-row .val { font-variant-numeric: tabular-nums; color: var(--text-secondary); }
+
+  .mini-radar-wrap { display: flex; justify-content: center; }
+  .mini-radar-wrap svg { width: 220px; height: 220px; overflow: visible; }
+
+  .cefr-badge {
+    text-align: center; font-size: 0.85rem; color: var(--text-primary);
+    background: var(--surface); border-radius: 8px; padding: 8px 10px;
+  }
+  .cefr-badge strong { color: var(--series-1); font-size: 1rem; }
+
+  /* 服務對照區 */
+  .offer-block {
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: 13px 14px; margin-top: 9px; background: var(--surface);
+  }
+  .offer-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 9px; }
+  .offer-rank {
+    flex: none; width: 20px; height: 20px; border-radius: 50%;
+    background: var(--series-1); color: #fff; font-size: 0.7rem; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .offer-name { font-weight: 700; font-size: 0.92rem; }
+  .offer-meta { font-size: 0.72rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .offer-item { padding: 7px 0; border-top: 1px solid var(--border); }
+  .offer-item:first-of-type { border-top: none; }
+  .offer-item-n { font-size: 0.87rem; font-weight: 650; color: var(--series-1); }
+  .offer-item-d { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.55; margin-top: 2px; }
+  .offer-none {
+    font-size: 0.84rem; color: var(--text-secondary); line-height: 1.6;
+    background: var(--grid); border-radius: 8px; padding: 10px 12px;
+  }
+  .offer-none b { color: var(--text-primary); }
+
+  .code-out {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 1.15rem; font-weight: 700; letter-spacing: 0.08em;
+    text-align: center; resize: none; overflow: hidden;
+  }
+
+  .copy-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .copy-status { font-size: 0.78rem; color: var(--series-2); }
+
+  .footer-note { font-size: 0.72rem; color: var(--text-muted); text-align: center; }
+</style>
+
+<div class="app-shell">
+  <header class="app-header">
+    <h1>英語能力自我評測</h1>
+    <button type="button" class="icon-btn" id="themeToggle" aria-label="切換深色/淺色模式" title="切換深色/淺色模式">◐</button>
+  </header>
+
+  <div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    <div class="progress-label" id="progressLabel"></div>
+  </div>
+
+  <main class="panel" id="wizardCard"></main>
+
+  <div class="footer-note">本頁所有資料只保留在你目前的瀏覽器裡，關閉分頁前請先複製最後的代碼傳給老師。</div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  function uid(prefix) { return prefix + '_' + Math.random().toString(36).slice(2, 10); }
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function formatNum(n) { var r = Math.round(n * 10) / 10; return String(r); }
+
+  // ---------- Theme ----------
+  var root = document.documentElement;
+  (function initTheme() {
+    try {
+      var saved = localStorage.getItem('learner-assessment:theme');
+      if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+    } catch (e) {}
+  })();
+  document.getElementById('themeToggle').addEventListener('click', function () {
+    var current = root.getAttribute('data-theme');
+    var isDark = current ? current === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = isDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('learner-assessment:theme', next); } catch (e) {}
+  });
+
+  // ---------- Radar geometry (for results preview) ----------
+  var CX = 110, CY = 110, RADIUS = 85, LABEL_GAP = 16;
+  var RING_FRACS = [0.5, 1.0];
+  function angleFor(i, n) { return (Math.PI * 2 * i) / n - Math.PI / 2; }
+  function vertexAt(i, n, fraction) {
+    var angle = angleFor(i, n);
+    var r = RADIUS * clamp(fraction, 0, 1);
+    return [CX + r * Math.cos(angle), CY + r * Math.sin(angle)];
+  }
+  function labelAnchor(angle) {
+    var x = Math.cos(angle), y = Math.sin(angle);
+    var anchor = Math.abs(x) < 0.15 ? 'middle' : (x > 0 ? 'start' : 'end');
+    var dx = x * LABEL_GAP;
+    var dy = y * LABEL_GAP + (y > 0.5 ? 8 : (y < -0.5 ? -4 : 4));
+    return { anchor: anchor, dx: dx, dy: dy };
+  }
+
+  // KEEP IN SYNC WITH radar-tracker.html — export format v1
+  var AXIS_KEYS = ['listening', 'speaking', 'reading', 'writing', 'grammar', 'vocabulary'];
+  var AXIS_KEY_LABELS = {
+    listening: '聽力 (Listening)',
+    speaking: '口說 (Speaking)',
+    reading: '閱讀 (Reading)',
+    writing: '寫作 (Writing)',
+    grammar: '文法 (Grammar)',
+    vocabulary: '詞彙量 (Vocabulary)'
+  };
+  /* ═══════════════════════════════════════════════════════════
+     精簡結果代碼 EA1 —— 17 個字元，IG／LINE 私訊都傳得過去
+     只把「答案本身」壓進代碼；權重與給老師的背景說明，
+     教師端會用同一份對照表重新算出來，所以不必塞進代碼。
+     KEEP IN SYNC WITH teacher-console.html — 代碼格式 EA1
+       6 項分數 × 5 bit（0–10 分，0.5 為單位）= 30
+       目標原型 3 bit ＝ 8 種
+       使用情境 10 bit ＝ 10 個勾選
+       學習背景 6 題 × 3 bit = 18
+       共 61 bit → base36 的 12 碼 + 1 碼檢查碼
+     ═══════════════════════════════════════════════════════════ */
+  var CODE_PREFIX = 'EA1-';
+  var CODE_BODY_LEN = 12;
+
+  function checksumChar(body) {
+    var sum = 0;
+    for (var i = 0; i < body.length; i++) sum += body.charCodeAt(i);
+    return (sum % 36).toString(36).toUpperCase();
+  }
+
+  function encodeExportCode(scores) {
+    var bits = 0n, shift = 0n;
+    function put(v, w) { bits |= BigInt(v) << shift; shift += BigInt(w); }
+
+    AXIS_KEYS.forEach(function (k) {
+      put(Math.round(clamp(scores[k], 0, 10) * 2), 5);
+    });
+
+    var gi = ARCHETYPE_ORDER.indexOf(answers.primaryGoal);
+    put(gi < 0 ? ARCHETYPE_ORDER.indexOf('general') : gi, 3);
+
+    var sc = 0;
+    SCENARIOS.forEach(function (s, i) {
+      if (answers.scenarios.indexOf(s.id) !== -1) sc |= (1 << i);
+    });
+    put(sc, 10);
+
+    BG_QUESTIONS.forEach(function (q) {
+      var v = answers.background[q.id];
+      var idx = v ? q.options.indexOf(v) + 1 : 0;
+      put(idx < 0 ? 0 : idx, 3);
+    });
+
+    var body = bits.toString(36).toUpperCase();
+    while (body.length < CODE_BODY_LEN) body = '0' + body;
+    return CODE_PREFIX + body + checksumChar(body);
+  }
+
+  // ---------- Content: goal archetypes ----------
+  var ARCHETYPES = {
+    social:    { label: '社交對話（跟不同國家的人交流）', weights: { listening:0.9, speaking:1.0, reading:0.3, writing:0.2, grammar:0.5, vocabulary:0.8 } },
+    business:  { label: '職場/商務溝通',                  weights: { listening:0.8, speaking:0.8, reading:0.6, writing:0.8, grammar:0.7, vocabulary:0.7 } },
+    exam:      { label: '考試準備',                        weights: { listening:0.8, speaking:0.7, reading:0.8, writing:0.8, grammar:0.9, vocabulary:0.8 } },
+    travel:    { label: '旅遊',                            weights: { listening:0.8, speaking:0.9, reading:0.5, writing:0.1, grammar:0.3, vocabulary:0.6 } },
+    media:     { label: '追劇/影集/Podcast（不用字幕）',   weights: { listening:1.0, speaking:0.2, reading:0.2, writing:0.1, grammar:0.2, vocabulary:0.6 } },
+    academic:  { label: '學術/留學',                        weights: { listening:0.8, speaking:0.6, reading:0.9, writing:0.9, grammar:0.8, vocabulary:0.8 } },
+    interview: { label: '求職面試',                        weights: { listening:0.7, speaking:1.0, reading:0.4, writing:0.5, grammar:0.6, vocabulary:0.7 } },
+    general:   { label: '綜合/尚不確定',                    weights: { listening:0.6, speaking:0.6, reading:0.6, writing:0.6, grammar:0.6, vocabulary:0.6 } }
+  };
+  var ARCHETYPE_ORDER = ['social', 'business', 'exam', 'travel', 'media', 'academic', 'interview', 'general'];
+  var ARCHETYPE_DESC = {
+    social: '能自在地跟不同國家的人聊天、交朋友',
+    business: '開會、寫信、簡報都能應付',
+    exam: '多益／雅思／托福等正式考試',
+    travel: '在異地能溝通、問路、點餐',
+    media: '不看字幕也能聽懂影集/Podcast/電影',
+    academic: '讀論文、寫報告、課堂討論',
+    interview: '英文面試能表現真實的自己',
+    general: '還沒想清楚，先全面了解自己的程度'
+  };
+
+  var SCENARIOS = [
+    { id: 's1', label: '我需要寫英文書信/郵件', nudge: { writing: 0.15 } },
+    { id: 's2', label: '我需要在開會或簡報中用英文表達', nudge: { speaking: 0.1, vocabulary: 0.05 } },
+    { id: 's3', label: '我想看懂英文新聞或文章', nudge: { reading: 0.15 } },
+    { id: 's4', label: '我想不靠字幕看懂影集/電影', nudge: { listening: 0.15 } },
+    { id: 's5', label: '我常需要臨場反應、跟外國人即時對話', nudge: { speaking: 0.15, listening: 0.05 } },
+    { id: 's6', label: '我需要準備正式的英文考試', nudge: { grammar: 0.1, reading: 0.05, writing: 0.05 } },
+    { id: 's7', label: '我想聽懂不同口音的英語使用者', nudge: { listening: 0.1 } },
+    { id: 's8', label: '我想讓自己講話更有變化、不要老是用同樣的字', nudge: { vocabulary: 0.15 } },
+    { id: 's9', label: '我需要寫社群貼文、字幕或心得等非正式文字', nudge: { writing: 0.08, vocabulary: 0.05 } },
+    { id: 's10', label: '我想讓自己講話更精準、少犯一些小錯誤', nudge: { grammar: 0.12 } }
+  ];
+
+  function deriveGoalWeights(answers) {
+    var archetype = ARCHETYPES[answers.primaryGoal] || ARCHETYPES.general;
+    var weights = {};
+    AXIS_KEYS.forEach(function (k) { weights[k] = archetype.weights[k]; });
+    (answers.scenarios || []).forEach(function (sid) {
+      var s = SCENARIOS.filter(function (x) { return x.id === sid; })[0];
+      if (!s) return;
+      Object.keys(s.nudge).forEach(function (k) { weights[k] = clamp(weights[k] + s.nudge[k], 0, 1); });
+    });
+    return { archetypeId: answers.primaryGoal || 'general', archetypeLabel: archetype.label, weights: weights };
+  }
+
+  // ---------- Content: speaking rubric ----------
+  var SPEAKING_PROMPTS = [
+    '自我介紹：用英文介紹你自己，包含你的工作/學業、興趣，以及為什麼想學英文（約1分鐘）',
+    '描述經驗：用英文說一件最近讓你印象深刻的經驗或事件（約1-2分鐘）',
+    '表達意見：用英文說說你對某個議題的看法，例如「在家工作好還是進辦公室好？」（約1-2分鐘）',
+    '提問延伸：假裝在跟外國朋友聊天，先回答一個假想的問題，再自己接著問至少兩個後續問題',
+    '（可選）即興描述：隨便看看你周遭的環境或一張照片，用英文描述你看到的東西（約1分鐘）'
+  ];
+
+  var SPEAKING_BANDS = {
+    fluency: [
+      '幾乎無法連續成句：講話時大部分時間都在想單字，常說一半就停住，或只能蹦出零星單字。',
+      '能說簡單句但頻繁卡頓：能說出完整的簡單句子，但常常要停下來想接下來要說什麼，句子之間銜接不順。',
+      '能維持簡短對話、偶爾卡頓：能維持一段簡短對話，句子之間有基本銜接，偶爾為了找詞而停頓，但聽者能耐心跟上。',
+      '能流暢談熟悉話題：在熟悉的話題上說話相當自然，很少長時間停頓，即使停頓也是在想更精確的用詞。',
+      '多數話題自然流暢：無論話題熟不熟悉，都能用接近自然對話的速度回應，只有很專業或抽象的話題才會放慢。',
+      '完全流暢：即使討論抽象、專業或臨時的話題，都能毫不費力地連續表達，節奏感接近母語者。'
+    ],
+    vocabulary: [
+      '只會最基本的單字（home, good, want），沒辦法描述細節，常常詞窮。',
+      '常用字彙夠應付日常需求，但同一個字會一直重複用，沒有替換詞。',
+      '談論熟悉主題時字彙夠用，但遇到不熟悉的主題常常卡住找不到適合的字。',
+      '能用比較多樣的字彙描述具體與部分抽象的概念，會用同義詞替換避免一直重複。',
+      '字彙豐富且精準，能依情境選用恰當的字，包括一些慣用語和比較正式的用字。',
+      '選字精準細膩，接近母語者的自然直覺，能用最貼切的字表達細微的語氣差異。'
+    ],
+    grammar: [
+      '幾乎每句都有明顯的文法錯誤，聽者需要花力氣猜你想表達什麼。',
+      '能用簡單時態造句，但錯誤仍然頻繁，複雜一點的意思常常表達不清楚。',
+      '基本時態與句型大致正確，但比較複雜的句型（子句、被動語態）常常出錯或乾脆避開不用。',
+      '大部分時候文法正確，只有在使用比較複雜的句型或少見的文法點時偶爾出錯，但不影響理解。',
+      '文法幾乎全對，能正確使用進階句型，即使偶有小錯也不影響溝通。',
+      '文法精準無誤，包括很細膩的語氣與慣用表達方式，跟母語者幾乎沒有差別。'
+    ]
+  };
+  var SPEAKING_AXIS_LABEL = { fluency: '流暢度 → 口說', vocabulary: '字彙廣度 → 詞彙量', grammar: '文法準確度 → 文法' };
+  function bandTextFor(dimension, value) {
+    var idx = value <= 1 ? 0 : value <= 3 ? 1 : value <= 5 ? 2 : value <= 7 ? 3 : value <= 9 ? 4 : 5;
+    return SPEAKING_BANDS[dimension][idx];
+  }
+
+  // ---------- Content: CEFR can-do checklists ----------
+  var CHECKLISTS = {
+    listening: [
+      { band: 'A1', items: ['我能聽懂非常簡短、慢速的日常招呼語和自我介紹', '我能聽懂數字、時間、價錢等基本資訊'] },
+      { band: 'A2', items: ['我能聽懂關於自己、家人、購物等熟悉話題的簡短對話', '我能抓住廣播或影片中的重點，即使聽不懂每一個字'] },
+      { band: 'B1', items: ['我能聽懂朋友聊天時大部分的內容，即使語速正常', '我能聽懂大部分新聞或Podcast的重點內容'] },
+      { band: 'B2', items: ['我能聽懂大部分電視節目、Podcast的內容，不太需要字幕輔助', '我能聽懂不同口音的英語使用者說話'] },
+      { band: 'C1', items: ['我能聽懂語速快、包含大量俚語或專業詞彙的對話', '我能聽懂電影或談話中的言外之意與幽默'] },
+      { band: 'C2', items: ['我能毫不費力地聽懂任何形式的口語內容，包括抽象或高度專業的話題', '我能聽懂快速交談中大家同時發言、搶話的場景'] }
+    ],
+    reading: [
+      { band: 'A1', items: ['我能看懂簡單的招牌、菜單、表格上的基本資訊', '我能看懂非常簡短的訊息或明信片內容'] },
+      { band: 'A2', items: ['我能看懂簡短的私人訊息、廣告或簡單的說明文字', '我能從簡單的文章中找到我需要的具體資訊'] },
+      { band: 'B1', items: ['我能看懂大致描述事件、感受、想法的一般性文章', '我能看懂大部分與工作或興趣相關的文件內容'] },
+      { band: 'B2', items: ['我能看懂當代議題的文章或報導，理解作者的觀點與立場', '我能看懂大部分英文小說或非虛構書籍的內容'] },
+      { band: 'C1', items: ['我能看懂長篇、結構複雜的文章，包括文學作品中的言外之意', '我能看懂專業領域的文章，即使不是我熟悉的領域'] },
+      { band: 'C2', items: ['我能毫不費力地看懂幾乎所有形式的書面文字，包括抽象或高度口語化的內容', '我能理解需要細膩推敲的諷刺或雙關語'] }
+    ],
+    writing: [
+      { band: 'A1', items: ['我能填寫簡單的表格，寫出姓名、國籍、地址等基本資訊', '我能寫簡短的明信片或簡單的問候訊息'] },
+      { band: 'A2', items: ['我能寫簡短的個人訊息，描述我的生活、家人或日常活動', '我能寫簡單的便條或訊息安排時間地點'] },
+      { band: 'B1', items: ['我能寫簡單連貫的文章，描述經驗、事件、希望或夢想', '我能寫簡單的正式信件，例如詢問或投訴'] },
+      { band: 'B2', items: ['我能寫清楚、詳細的文章，說明對議題的看法並提出理由', '我能寫正式的信件或報告，結構清楚有條理'] },
+      { band: 'C1', items: ['我能寫結構清晰、觀點明確的長篇文章，包括複雜主題', '我能依讀者調整我的寫作風格（正式/非正式）'] },
+      { band: 'C2', items: ['我能寫出清晰流暢、風格恰當的文章，包括複雜的學術或文學文字', '我能寫作時精準掌握語氣與細微差異，幾乎不留痕跡讓人看出是非母語者'] }
+    ]
+  };
+  var CHECKLIST_AXIS_LABEL = { listening: '聽力 Listening', reading: '閱讀 Reading', writing: '寫作 Writing' };
+  function checklistTotal(axisKey) {
+    return CHECKLISTS[axisKey].reduce(function (sum, g) { return sum + g.items.length; }, 0);
+  }
+  function scoreCanDoChecklist(checkedIds, total) {
+    if (!total) return 0;
+    return Math.round((checkedIds.length / total) * 10 * 2) / 2;
+  }
+
+  // ---------- Background questions (informational only, not used in weight calc) ----------
+  var BG_QUESTIONS = [
+    { id: 'timeline', label: '你希望多久看到明顯進步？', options: ['1個月內', '3個月內', '半年內', '沒有特定時間壓力'] },
+    { id: 'style', label: '你比較喜歡怎麼學習？', options: ['自己讀/看影片自學', '一對一課程', '團體課程', '混合式'] },
+    { id: 'hours', label: '你每週大概能投入多少時間練習英文？', options: ['不到1小時', '1-3小時', '3-5小時', '5小時以上'] },
+    { id: 'obstacle', label: '除了語言能力，你覺得目前最大的障礙是？', options: ['沒自信開口', '沒有練習對象', '沒時間', '不知道怎麼學最有效'] },
+    { id: 'history', label: '你過去學英文最久的方式是？', options: ['自學', '補習班', '學校課程', '家教'] },
+    { id: 'priority', label: '你比較在意「正確」還是「先講出來再說」？', options: ['正確優先', '流暢優先', '兩者都要'] }
+  ];
+
+  // ---------- Wizard state ----------
+  var answers = {
+    primaryGoal: null,
+    scenarios: [],
+    difficulty: {},
+    background: {},
+    speaking: { fluency: 5, vocabulary: 5, grammar: 5 },
+    checklist: { listening: [], reading: [], writing: [] },
+    studentName: ''
+  };
+  var stepIndex = 0;
+
+  var STEPS = [
+    { key: 'intro', title: '開始評測', render: renderIntro },
+    { key: 'goal', title: '你的主要目標', render: renderGoalPrimary },
+    { key: 'scenarios', title: '使用情境', render: renderScenarios },
+    { key: 'context', title: '自我評估與學習背景', render: renderContext },
+    { key: 'speaking-intro', title: '口說任務', render: renderSpeakingIntro },
+    { key: 'speaking-rubric', title: '口說自評', render: renderSpeakingRubric },
+    { key: 'checklist-listening', title: '聽力自評', render: makeChecklistRenderer('listening') },
+    { key: 'checklist-reading', title: '閱讀自評', render: makeChecklistRenderer('reading') },
+    { key: 'checklist-writing', title: '寫作自評', render: makeChecklistRenderer('writing') },
+    { key: 'results', title: '完成！你的結果', render: renderResults }
+  ];
+
+  function goTo(i) {
+    stepIndex = clamp(i, 0, STEPS.length - 1);
+    renderStep();
+    window.scrollTo(0, 0);
+  }
+  function goNext() { goTo(stepIndex + 1); }
+  function goBack() { goTo(stepIndex - 1); }
+
+  function updateProgress() {
+    var pct = Math.round((stepIndex / (STEPS.length - 1)) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressLabel').textContent = '步驟 ' + (stepIndex + 1) + ' / ' + STEPS.length + '　' + STEPS[stepIndex].title;
+  }
+
+  function navRow(opts) {
+    opts = opts || {};
+    var backDisabled = stepIndex === 0 || opts.hideBack;
+    return (
+      '<div class="nav-row">' +
+      (backDisabled ? '<span class="spacer"></span>' : '<button type="button" class="ghost-btn" id="navBack">← 上一步</button>') +
+      '<span class="spacer"></span>' +
+      (opts.hideNext ? '' : '<button type="button" class="primary-btn" id="navNext"' + (opts.nextDisabled ? ' disabled' : '') + '>' + (opts.nextLabel || '下一步 →') + '</button>') +
+      '</div>'
+    );
+  }
+  function wireNav(onNext) {
+    var back = document.getElementById('navBack');
+    if (back) back.addEventListener('click', goBack);
+    var next = document.getElementById('navNext');
+    if (next) next.addEventListener('click', function () { if (onNext) onNext(); goNext(); });
+  }
+
+  function renderStep() {
+    updateProgress();
+    var card = document.getElementById('wizardCard');
+    STEPS[stepIndex].render(card);
+  }
+
+  // ---- Step: intro ----
+  function renderIntro(card) {
+    card.innerHTML =
+      '<h2 class="step-title">英語能力自我評測</h2>' +
+      '<p class="step-desc">這份評測會先了解你學英文的目標，再請你評估口說、聽力、閱讀、寫作等能力。完成後會產生一段代碼，複製傳給你的老師，就能自動生成你的能力雷達圖。</p>' +
+      '<p class="step-desc">大約需要 15-20 分鐘，口說的部分需要用手機錄一小段自己說話的音檔（錄給自己聽就好，不需要上傳給任何人）。誠實作答，結果對你才有意義。</p>' +
+      navRow({ hideBack: true, nextLabel: '開始 →' });
+    wireNav();
+  }
+
+  // ---- Step: primary goal ----
+  function renderGoalPrimary(card) {
+    var html = '<h2 class="step-title">你現在學英文，最主要是想達成什麼？</h2><div class="option-grid">';
+    ARCHETYPE_ORDER.forEach(function (id) {
+      var sel = answers.primaryGoal === id;
+      html +=
+        '<button type="button" class="option-card' + (sel ? ' selected' : '') + '" data-goal="' + id + '">' +
+        '<span class="option-title">' + escapeHtml(ARCHETYPES[id].label) + '</span>' +
+        '<span class="option-desc">' + escapeHtml(ARCHETYPE_DESC[id]) + '</span>' +
+        '</button>';
+    });
+    html += '</div>' + navRow({ nextDisabled: !answers.primaryGoal });
+    card.innerHTML = html;
+    card.querySelectorAll('.option-card').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        answers.primaryGoal = btn.getAttribute('data-goal');
+        renderStep();
+      });
+    });
+    wireNav();
+  }
+
+  // ---- Step: scenarios ----
+  function renderScenarios(card) {
+    var html =
+      '<h2 class="step-title">以下敘述，符合你的都可以勾選</h2>' +
+      '<p class="step-desc">這些細節能幫助我們更精準地判斷哪些能力對你最重要（可複選，也可以不選）。</p>' +
+      '<div class="check-list">';
+    SCENARIOS.forEach(function (s) {
+      var checked = answers.scenarios.indexOf(s.id) !== -1;
+      html +=
+        '<label class="check-row"><input type="checkbox" data-sid="' + s.id + '"' + (checked ? ' checked' : '') + '>' +
+        '<span>' + escapeHtml(s.label) + '</span></label>';
+    });
+    html += '</div>' + navRow();
+    card.innerHTML = html;
+    card.querySelectorAll('input[data-sid]').forEach(function (cb) {
+      cb.addEventListener('change', function () {
+        var sid = cb.getAttribute('data-sid');
+        var idx = answers.scenarios.indexOf(sid);
+        if (cb.checked && idx === -1) answers.scenarios.push(sid);
+        else if (!cb.checked && idx !== -1) answers.scenarios.splice(idx, 1);
+      });
+    });
+    wireNav();
+  }
+
+  // ---- Step: context (difficulty ratings + background, informational only) ----
+  function renderContext(card) {
+    var html =
+      '<h2 class="step-title">自我評估與學習背景</h2>' +
+      '<p class="step-desc">這一步只是讓老師更了解你的狀況，不會影響評分結果。</p>' +
+      '<div class="field-label">你覺得目前各項能力對你來說...（1非常吃力 - 5非常輕鬆）</div>';
+    AXIS_KEYS.forEach(function (k) {
+      var cur = answers.difficulty[k] || 3;
+      html += '<div class="rating-block"><div class="rating-label">' + escapeHtml(AXIS_KEY_LABELS[k]) + '</div><div class="rating-scale">';
+      for (var v = 1; v <= 5; v++) {
+        html += '<button type="button" class="rating-btn' + (cur === v ? ' selected' : '') + '" data-axis="' + k + '" data-val="' + v + '">' + v + '</button>';
+      }
+      html += '</div></div>';
+    });
+    html += '<div class="field-label" style="margin-top:10px;">學習背景（幫助老師規劃課程，不影響評分）</div>';
+    BG_QUESTIONS.forEach(function (q) {
+      html += '<div class="select-row"><div class="field-label">' + escapeHtml(q.label) + '</div><select data-bg="' + q.id + '"><option value="">（不回答）</option>';
+      q.options.forEach(function (opt) {
+        var sel = answers.background[q.id] === opt;
+        html += '<option value="' + escapeHtml(opt) + '"' + (sel ? ' selected' : '') + '>' + escapeHtml(opt) + '</option>';
+      });
+      html += '</select></div>';
+    });
+    html += navRow();
+    card.innerHTML = html;
+    card.querySelectorAll('.rating-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        answers.difficulty[btn.getAttribute('data-axis')] = Number(btn.getAttribute('data-val'));
+        renderStep();
+      });
+    });
+    card.querySelectorAll('select[data-bg]').forEach(function (sel) {
+      sel.addEventListener('change', function () { answers.background[sel.getAttribute('data-bg')] = sel.value; });
+    });
+    wireNav();
+  }
+
+  // ---- Step: speaking intro ----
+  function renderSpeakingIntro(card) {
+    var html =
+      '<h2 class="step-title">口說任務</h2>' +
+      '<p class="step-desc">用手機錄音，依序回答以下題目（不需要上傳，錄給自己聽就好）：</p>' +
+      '<div class="prompt-list">';
+    SPEAKING_PROMPTS.forEach(function (p, i) {
+      html += '<div class="prompt-item"><span class="prompt-num">' + (i + 1) + '.</span>' + escapeHtml(p) + '</div>';
+    });
+    html += '</div><p class="step-desc">錄完後，播放給自己聽一遍（或請朋友聽），下一步會請你對照評分規準幫自己打分。</p>' + navRow();
+    card.innerHTML = html;
+    wireNav();
+  }
+
+  // ---- Step: speaking rubric ----
+  function renderSpeakingRubric(card) {
+    var html = '<h2 class="step-title">對照下面的規準，幫自己的錄音打分</h2><div class="step-desc">拖曳滑桿選出最符合你錄音內容的分數，下方文字會顯示該分數對應的描述。</div>';
+    ['fluency', 'vocabulary', 'grammar'].forEach(function (dim) {
+      var v = answers.speaking[dim];
+      html +=
+        '<div class="slider-block">' +
+        '<div class="slider-head"><span class="slider-name">' + SPEAKING_AXIS_LABEL[dim] + '</span><span class="slider-value" id="val-' + dim + '">' + v + ' / 10</span></div>' +
+        '<input type="range" min="0" max="10" step="1" value="' + v + '" data-dim="' + dim + '">' +
+        '<div class="band-text" id="band-' + dim + '">' + escapeHtml(bandTextFor(dim, v)) + '</div>' +
+        '</div>';
+    });
+    html += navRow();
+    card.innerHTML = html;
+    card.querySelectorAll('input[type="range"]').forEach(function (slider) {
+      slider.addEventListener('input', function () {
+        var dim = slider.getAttribute('data-dim');
+        var v = Number(slider.value);
+        answers.speaking[dim] = v;
+        document.getElementById('val-' + dim).textContent = v + ' / 10';
+        document.getElementById('band-' + dim).textContent = bandTextFor(dim, v);
+      });
+    });
+    wireNav();
+  }
+
+  // ---- Steps: CEFR checklists (factory for listening/reading/writing) ----
+  function makeChecklistRenderer(axisKey) {
+    return function (card) {
+      var total = checklistTotal(axisKey);
+      var html =
+        '<h2 class="step-title">' + CHECKLIST_AXIS_LABEL[axisKey] + ' 自我檢核</h2>' +
+        '<p class="step-desc">符合你現在狀況的敘述都可以勾選，不用想太久，憑直覺即可。</p>';
+      CHECKLISTS[axisKey].forEach(function (group, gi) {
+        html += '<div class="band-group"><div class="band-tag">' + group.band + '</div>';
+        group.items.forEach(function (item, ii) {
+          var id = axisKey + '_' + gi + '_' + ii;
+          var checked = answers.checklist[axisKey].indexOf(id) !== -1;
+          html += '<label class="check-row"><input type="checkbox" data-item="' + id + '"' + (checked ? ' checked' : '') + '><span>' + escapeHtml(item) + '</span></label>';
+        });
+        html += '</div>';
+      });
+      html += '<div class="hint" id="checklist-preview"></div>' + navRow();
+      card.innerHTML = html;
+      function updatePreview() {
+        var score = scoreCanDoChecklist(answers.checklist[axisKey], total);
+        document.getElementById('checklist-preview').textContent = '目前已勾選 ' + answers.checklist[axisKey].length + ' / ' + total + '（預估分數 ' + formatNum(score) + ' / 10）';
+      }
+      updatePreview();
+      card.querySelectorAll('input[data-item]').forEach(function (cb) {
+        cb.addEventListener('change', function () {
+          var id = cb.getAttribute('data-item');
+          var arr = answers.checklist[axisKey];
+          var idx = arr.indexOf(id);
+          if (cb.checked && idx === -1) arr.push(id);
+          else if (!cb.checked && idx !== -1) arr.splice(idx, 1);
+          updatePreview();
+        });
+      });
+      wireNav();
+    };
+  }
+
+  // ---- Step: results ----
+  function computeScores() {
+    return {
+      listening: scoreCanDoChecklist(answers.checklist.listening, checklistTotal('listening')),
+      reading: scoreCanDoChecklist(answers.checklist.reading, checklistTotal('reading')),
+      writing: scoreCanDoChecklist(answers.checklist.writing, checklistTotal('writing')),
+      speaking: answers.speaking.fluency,
+      grammar: answers.speaking.grammar,
+      vocabulary: answers.speaking.vocabulary
+    };
+  }
+
+  function buildContextNotes(goal) {
+    var lines = [];
+    lines.push('目標：' + goal.archetypeLabel);
+    var scenarioLabels = answers.scenarios.map(function (sid) {
+      var s = SCENARIOS.filter(function (x) { return x.id === sid; })[0];
+      return s ? s.label : null;
+    }).filter(Boolean);
+    if (scenarioLabels.length) lines.push('使用情境：' + scenarioLabels.join('、'));
+    BG_QUESTIONS.forEach(function (q) {
+      if (answers.background[q.id]) lines.push(q.label + '：' + answers.background[q.id]);
+    });
+    return lines;
+  }
+
+  function buildPayload(scores, goal, notes) {
+    var axes = AXIS_KEYS.map(function (key) {
+      return { key: key, label: AXIS_KEY_LABELS[key], value: scores[key], weight: goal.weights[key] };
+    });
+    return {
+      v: 1, kind: 'radar-learner-export',
+      studentName: answers.studentName || '',
+      maxScore: 10,
+      axes: axes,
+      goal: { archetypeId: goal.archetypeId, archetypeLabel: goal.archetypeLabel },
+      notes: notes || [],
+      generatedAt: new Date().toISOString(),
+      sourceTool: 'learner-assessment', sourceVersion: 1
+    };
+  }
+
+  // KEEP IN SYNC WITH radar-tracker.html — CEFR bucket boundaries (same as SPEAKING_BANDS)
+  var CEFR_LABELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+  function cefrBandFor(value10) {
+    var idx = value10 <= 1 ? 0 : value10 <= 3 ? 1 : value10 <= 5 ? 2 : value10 <= 7 ? 3 : value10 <= 9 ? 4 : 5;
+    return CEFR_LABELS[idx];
+  }
+  function conversationCefr(scores) {
+    return cefrBandFor((scores.listening + scores.speaking) / 2);
+  }
+
+  function renderMiniRadar(scores) {
+    var n = AXIS_KEYS.length;
+    var parts = [];
+    RING_FRACS.forEach(function (frac) {
+      var pts = [];
+      for (var i = 0; i < n; i++) pts.push(vertexAt(i, n, frac).join(','));
+      parts.push('<polygon points="' + pts.join(' ') + '" fill="none" stroke="var(--grid)" stroke-width="1"/>');
+    });
+    var pts2 = [];
+    for (var i = 0; i < n; i++) {
+      var angle = angleFor(i, n);
+      var outer = vertexAt(i, n, 1);
+      parts.push('<line x1="' + CX + '" y1="' + CY + '" x2="' + outer[0] + '" y2="' + outer[1] + '" stroke="var(--axis-line)" stroke-width="1"/>');
+      var lab = labelAnchor(angle);
+      parts.push('<text x="' + (outer[0] + lab.dx) + '" y="' + (outer[1] + lab.dy) + '" font-size="8" fill="var(--text-secondary)" text-anchor="' + lab.anchor + '">' + escapeHtml(AXIS_KEY_LABELS[AXIS_KEYS[i]].split(' ')[0]) + '</text>');
+      var frac = clamp(scores[AXIS_KEYS[i]], 0, 10) / 10;
+      pts2.push(vertexAt(i, n, frac));
+    }
+    parts.push('<polygon points="' + pts2.map(function (p) { return p.join(','); }).join(' ') + '" fill="var(--series-1)" fill-opacity="0.22" stroke="var(--series-1)" stroke-width="2"/>');
+    return '<svg viewBox="0 0 220 220"><g>' + parts.join('') + '</g></svg>';
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     社群提供的內容 × 六大能力的對照
+     只在「他該優先加強的前三項」出現，避免版面失焦
+     ═══════════════════════════════════════════════════════════ */
+  var OFFERINGS = {
+    listening: [
+      { n: 'Speaking Partner Program', d: '跟其他學員配對聊天，練的是真實對話裡的聽力理解——聽真人講話跟聽教材完全是兩回事。' },
+      { n: 'Shadowing 跟讀練習', d: '跟讀會強迫你聽清楚每一個音的細節，聽力的辨識度會跟著一起上來。' },
+      { n: 'Idioms 影片學習內容', d: '聽不懂常常不是速度問題，是卡在慣用語。這一系列直接補這塊。' }
+    ],
+    speaking: [
+      { n: 'One Minute Talk 一分鐘口說', d: '訓練單方向輸出——先讓你能不中斷地把一分鐘講完，這是所有口說的地基。' },
+      { n: 'LineUp 情境台詞本', d: '給你一個情境，你打字或拍 5 秒影片回覆「這種狀況我會怎麼說」，練的是臨場反應。' },
+      { n: 'Speaking Partner Program', d: '找學員配對聊天，把單方向的輸出變成真正的來回對話。' },
+      { n: 'Shadowing 跟讀練習', d: '流暢度、節奏、咬字、語調、發音——這五件事只有跟讀練得起來。' },
+      { n: 'The 7-Days Speaking Breakthrough 七天口說突破電子書', d: '不教新知識，純粹訓練你用「已經會的英文」開口。（十一月解鎖）' }
+    ],
+    vocabulary: [
+      { n: '英語詞彙提取練習', d: '用清楚的表格讓你一眼看出「哪些字你認識、但講的時候用不出來」。先知道缺口在哪，才不會盲目背新字。' },
+      { n: 'LineUp 情境台詞本', d: '在情境裡把字逼出來，比對著單字表背更容易變成真正能用的詞彙。' },
+      { n: 'Idioms 影片學習內容', d: '補上慣用語，讓你講話不會永遠只有那幾個安全牌的字。' }
+    ],
+    grammar: [
+      { n: 'Andrew 的每週文法課', d: '中英雙語授課，把文法觀念講清楚（中階層會員內容）。' },
+      { n: 'One Minute Talk 一分鐘口說', d: '每週把文法課學到的東西實際用進貼文裡，由老師檢查——學了要用得出來才算數。' },
+      { n: 'Shadowing 跟讀練習', d: '跟讀會讓正確的句型變成肌肉記憶，比背規則有效得多。' }
+    ]
+  };
+
+  /* 閱讀：目前沒有現成教材，改成依程度給「讀什麼難度、什麼類型」的方向 */
+  function readingAdvice(v) {
+    if (v <= 3) return {
+      t: '從分級讀本（Graded Readers）Level 1–2 開始',
+      d: '挑「每一頁生字不超過 3–5 個」的材料：分級讀本、童書、圖多字少的繪本都可以。這個階段的目標是**讀得完**，不是讀得難。如果查字典的次數多到打斷閱讀，就代表這本對你太難了，換一本。'
+    };
+    if (v <= 5) return {
+      t: '分級讀本 Level 3–4，或青少年小說（YA）',
+      d: '可以開始讀簡化版的新聞、短篇部落格文章、YA 小說。挑你**本來就有興趣的主題**——這個階段最大的敵人是讀不下去，不是讀不懂。'
+    };
+    if (v <= 7) return {
+      t: '原文 YA 小說、一般英文新聞、非虛構入門書',
+      d: '你已經可以離開簡化教材了。讀一般英文媒體的文章、原文小說。建議一次只查真的影響理解的字，其他用上下文猜過去——這個能力本身就要練。'
+    };
+    if (v <= 9) return {
+      t: '長篇原文書、深度報導、專業領域文章',
+      d: '可以讀長篇非虛構、深度雜誌報導，以及你自己專業領域的英文文章。這個階段讀的是**論述結構跟作者觀點**，不只是字面意思。'
+    };
+    return {
+      t: '任何你想讀的內容',
+      d: '閱讀已經不是你的瓶頸了。把時間拿去補口說輸出，投報率高很多。'
+    };
+  }
+
+  /* 優先順序 = 目標權重 × 分數缺口，跟教師端用同一條公式 */
+  function priorityRanking(scores, goal) {
+    return AXIS_KEYS.map(function (k) {
+      var w = goal.weights[k] || 0;
+      return { key: k, value: scores[k], weight: w, pri: w * (1 - scores[k] / 10) };
+    }).sort(function (a, b) { return b.pri - a.pri; });
+  }
+
+  function renderOfferings(scores, goal) {
+    var top = priorityRanking(scores, goal).slice(0, 3);
+    var h = '<div class="field-label" style="margin-top:14px;">你該優先加強的三項，以及社群裡可以直接用的資源</div>';
+
+    top.forEach(function (r, i) {
+      h += '<div class="offer-block">' +
+        '<div class="offer-head"><span class="offer-rank">' + (i + 1) + '</span>' +
+        '<span class="offer-name">' + escapeHtml(AXIS_KEY_LABELS[r.key]) + '</span>' +
+        '<span class="offer-meta">' + formatNum(r.value) + '/10・對你的目標重要度 ' + formatNum(r.weight) + '</span></div>';
+
+      if (r.key === 'writing') {
+        h += '<div class="offer-none">' +
+          '<b>老實說：寫作不是我們在做的事。</b>' +
+          'ThatIsHowYouLearn 專注在「開口說英文」，沒有提供寫作課程或批改服務。' +
+          '如果寫作是你真正的目標，你應該去找專門教寫作的老師——那對你比較有幫助，我不想耽誤你的時間。' +
+          '</div>';
+      } else if (r.key === 'reading') {
+        var ra = readingAdvice(r.value);
+        h += '<div class="offer-none">' +
+          '<b>閱讀目前沒有現成的教材，但可以先給你方向。</b>' +
+          '我們的 Recommendation Library 書單還在擴充中，這個階段先照下面的原則自己挑材料：' +
+          '</div>' +
+          '<div class="offer-item"><div class="offer-item-n">' + escapeHtml(ra.t) + '</div>' +
+          '<div class="offer-item-d">' + ra.d.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>') + '</div></div>' +
+          '<div class="offer-item">' +
+          '<div class="offer-item-n">讓 AI 幫你挑書</div>' +
+          '<div class="offer-item-d">下面這段已經帶入你的程度，複製後<b>把「我感興趣的主題」改成你自己的</b>，貼給 ChatGPT 或 Claude，它會給你誠品買得到的書，以及網路上可以合法免費看的原文書 PDF。</div>' +
+          '<div class="copy-row" style="margin-top:8px;">' +
+          '<button type="button" class="ghost-btn" id="copyReadBtn">複製選書提示詞</button>' +
+          '<span class="copy-status" id="readStatus"></span></div>' +
+          '</div>';
+      } else {
+        (OFFERINGS[r.key] || []).forEach(function (o) {
+          h += '<div class="offer-item"><div class="offer-item-n">' + escapeHtml(o.n) + '</div>' +
+               '<div class="offer-item-d">' + escapeHtml(o.d) + '</div></div>';
+        });
+      }
+      h += '</div>';
+    });
+
+    return h;
+  }
+
+  /* 給 AI 的選書提示詞：帶入程度，主題留白讓學員自己填 */
+  function buildReadingPrompt(scores) {
+    var ra = readingAdvice(scores.reading);
+    return [
+      '我想找適合我現在英文程度的讀物，請幫我推薦。',
+      '',
+      '【我目前的程度】',
+      '　閱讀理解：' + formatNum(scores.reading) + '/10（大約相當於 CEFR ' + cefrBandFor(scores.reading) + '）',
+      '　詞彙量：' + formatNum(scores.vocabulary) + '/10',
+      '　目前適合的難度：' + ra.t,
+      '',
+      '【我感興趣的主題】',
+      '　（請把這一行換成你自己的興趣，越具體越好——例如：科技與 AI、心理學、懸疑推理小說、',
+      '　　名人傳記、旅行文學、商業與創業、運動、料理、歷史⋯⋯寫 2–3 個）',
+      '',
+      '【請幫我推薦兩類，各 5 個】',
+      '1. 在台灣的誠品書店或博客來買得到的實體書：請給我英文書名、作者、難度大概落在哪個程度，',
+      '   以及「為什麼這本適合我現在的程度」。',
+      '2. 網路上可以合法免費閱讀或下載 PDF 的原文書與文章：例如 Project Gutenberg 上的公版書、',
+      '   各大媒體開放閱讀的文章、免費的分級讀本網站。請告訴我名稱，以及要怎麼找到它。',
+      '',
+      '【選書原則，請務必遵守】',
+      '・不要推薦超出我程度太多的書。我需要的是「讀得完」，不是「聽起來厲害」。',
+      '・判斷標準：如果一頁裡我查字典的次數多到打斷閱讀，那本書對我就是太難了。',
+      '・每一本都請告訴我：大概要花多久讀完、建議每天讀多少。',
+      '・用繁體中文說明，但書名與作者保留英文原名。'
+    ].join('\n');
+  }
+
+  /* 給 AI 的口說計畫提示詞（規則與第二版一致：英文主題、每天錄音、兩階段自我檢視） */
+  function buildAiPrompt(scores, goal) {
+    var top = priorityRanking(scores, goal).slice(0, 3);
+    var lines = [
+      '我剛做完一份英語能力自我評測，以下是我的結果。請根據這些數據，幫我排一份為期一個月、可以實際執行的英文「口說」練習計畫。',
+      '',
+      '【我的學習目標】' + goal.archetypeLabel,
+      '',
+      '【六大能力自評（滿分 10）】'
+    ];
+    AXIS_KEYS.forEach(function (k) {
+      lines.push('　' + AXIS_KEY_LABELS[k] + '：' + formatNum(scores[k]) +
+        '/10　對我的目標重要度 ' + formatNum(goal.weights[k] || 0));
+    });
+    lines.push('　對話能力 CEFR 估算：' + conversationCefr(scores));
+    lines.push('');
+
+    /* 只把「口說訓練練得到」的能力排進計畫的優先順序，
+       否則會出現「第一優先是寫作」但同時又規定「不准給寫作練習」的矛盾。 */
+    var TRAINABLE = ['listening', 'speaking', 'vocabulary', 'grammar'];
+    var inPlan = priorityRanking(scores, goal)
+      .filter(function (r) { return TRAINABLE.indexOf(r.key) !== -1; })
+      .slice(0, 3);
+    var excluded = top.filter(function (r) { return TRAINABLE.indexOf(r.key) === -1; });
+
+    lines.push('【這份計畫要處理的優先順序（依「重要度 × 分數缺口」計算）】');
+    inPlan.forEach(function (r, i) {
+      lines.push('　' + (i + 1) + '. ' + AXIS_KEY_LABELS[r.key] + '（' + formatNum(r.value) + '/10，重要度 ' + formatNum(r.weight) + '）');
+    });
+    if (excluded.length) {
+      lines.push('');
+      lines.push('【這些項目分數也偏低，但請「不要」放進這份計畫】');
+      excluded.forEach(function (r) {
+        lines.push('　・' + AXIS_KEY_LABELS[r.key] + '（' + formatNum(r.value) + '/10）——' +
+          (r.key === 'writing'
+            ? '這份計畫是口說訓練，不處理寫作。'
+            : '閱讀請我自己安排讀物，不要放進每日的口說練習裡。'));
+      });
+    }
+    var ctx = buildContextNotes(goal);
+    if (ctx.length > 1) {
+      lines.push('');
+      lines.push('【我的背景】');
+      ctx.slice(1).forEach(function (n) { lines.push('　' + n); });
+    }
+
+    lines.push('');
+    lines.push('【請你這樣幫我】');
+    lines.push('1. 這份計畫只做「開口輸出」的練習。不要給我任何寫作練習（寫日記、寫作文、寫 email 都不要），也不要叫我背單字表。');
+    lines.push('2. 依照上面「這份計畫要處理的優先順序」分配比重——排在前面的多練，被標示為不要放進計畫的項目一律略過，即使我那一項分數很低。');
+    lines.push('3. 分成四週，每天 15-20 分鐘就能做完，每週有明確的進度重點，不要每週都一樣。');
+    lines.push('');
+    lines.push('4.【語言使用規則，很重要】說明、分析、指令一律用繁體中文，');
+    lines.push('   但「每一天的練習主題」必須直接用英文寫出來（例如：Describe the last time you felt completely out of your depth.），');
+    lines.push('   讓我可以照著題目直接開口講，不需要在腦中先翻譯一次。中文只用來解釋怎麼做，不要把英文主題翻成中文。');
+    lines.push('');
+    lines.push('5.【每天都要錄音】每個練習都要把自己講的錄下來（錄音或錄影都可以）。');
+    lines.push('   目的不是留存作品，是讓我親耳聽見「不管有沒有講錯都繼續講下去」跟「我平常開口的樣子」差在哪裡。');
+    lines.push('');
+    lines.push('6.【自我檢視分成兩個階段，請在計畫裡明確寫出這兩條規則】');
+    lines.push('   ａ. 練習當下、以及每一段練習之間的空檔：絕對不要回頭去聽自己剛剛講得好不好，也不要停下來評斷自己講得對不對。');
+    lines.push('      只問自己一個問題：「我剛剛哪裡可以講得更好？」想完就繼續往下講。');
+    lines.push('   ｂ. 等當天所有練習都結束之後，才播放錄音來聽。聽的時候只找一件事：');
+    lines.push('      「我哪裡有成功說得比前一次更正確？」不要挑自己的錯，只找進步的地方。');
+    lines.push('');
+    lines.push('7. 每天都要寫清楚：英文主題、要做多久、以及「怎麼判斷我今天有真的做到」。');
+    lines.push('8. 直接給計畫，不要花時間鼓勵我。');
+    return lines.join('\n');
+  }
+
+  function renderResults(card) {
+    var scores = computeScores();
+    var goal = deriveGoalWeights(answers);
+    var notes = buildContextNotes(goal);
+    var html =
+      '<h2 class="step-title">完成！這是你的結果</h2>' +
+      '<div class="select-row"><div class="field-label">你的名字（讓老師知道這是誰的結果）</div><input type="text" class="text-input" id="studentNameInput" value="' + escapeHtml(answers.studentName) + '" placeholder="例如：陳小明"></div>' +
+      '<div class="mini-radar-wrap">' + renderMiniRadar(scores) + '</div>' +
+      '<div class="cefr-badge">對話能力 CEFR：<strong>' + conversationCefr(scores) + '</strong><span class="hint"> （依聽力+口說平均估算）</span></div>' +
+      '<div class="score-table">';
+    AXIS_KEYS.forEach(function (k) {
+      html += '<div class="score-row"><span class="name">' + escapeHtml(AXIS_KEY_LABELS[k]) + '</span><span class="val">' + formatNum(scores[k]) + ' / 10</span></div>';
+    });
+    html += '</div>';
+
+    html += renderOfferings(scores, goal);
+
+    html += '<div class="field-label" style="margin-top:14px;">傳給老師的代碼</div>';
+    html += '<textarea class="text-input code-out" id="exportCodeArea" rows="1" readonly></textarea>';
+    html += '<div class="copy-row"><button type="button" class="primary-btn" id="copyCodeBtn">複製代碼</button><span class="copy-status" id="copyStatus"></span></div>';
+    html += '<p class="hint">把這 17 個字直接私訊給老師就完成了——你的分數、目標與背景資訊全都在裡面，不需要另外說明。抄下來或截圖也可以。</p>';
+
+    html += '<div class="field-label" style="margin-top:14px;">想自己先開始練？</div>';
+    html += '<div class="copy-row"><button type="button" class="ghost-btn" id="copyPlanBtn">複製我的結果，貼給 AI 排一個月口說計畫</button></div>';
+    html += '<p class="hint" id="planStatus">產出的計畫每天的主題會是英文，可以直接照著開口講，不用再翻譯一次。</p>';
+
+    html += navRow({ hideNext: true });
+
+    card.innerHTML = html;
+
+    var nameInput = document.getElementById('studentNameInput');
+    var codeArea = document.getElementById('exportCodeArea');
+    function refreshCode() {
+      answers.studentName = nameInput.value;
+      codeArea.value = encodeExportCode(scores);
+    }
+    nameInput.addEventListener('input', refreshCode);
+    refreshCode();
+
+    document.getElementById('copyCodeBtn').addEventListener('click', function () {
+      var status = document.getElementById('copyStatus');
+      function showCopied() { status.textContent = '已複製！'; setTimeout(function () { status.textContent = ''; }, 2500); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(codeArea.value).then(showCopied, function () { fallbackCopy(); });
+      } else {
+        fallbackCopy();
+      }
+      function fallbackCopy() {
+        codeArea.focus();
+        codeArea.select();
+        try {
+          document.execCommand('copy');
+          showCopied();
+        } catch (e) {
+          status.textContent = '自動複製失敗，請手動全選文字方塊內容並複製';
+        }
+      }
+    });
+
+    function copyToClipboard(text, onOk, onFail) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(onOk, onFail);
+        return;
+      }
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); onOk(); } catch (e) { onFail(); }
+      document.body.removeChild(ta);
+    }
+
+    document.getElementById('copyPlanBtn').addEventListener('click', function () {
+      var st = document.getElementById('planStatus');
+      var text = buildAiPrompt(scores, goal);
+      copyToClipboard(text, function () {
+        st.innerHTML = '<span style="color:var(--series-2);font-weight:600;">已複製！</span> 貼到 ChatGPT 或 Claude，它會幫你排一個月的口說計畫。';
+        setTimeout(function () {
+          st.textContent = '產出的計畫每天的主題會是英文，可以直接照著開口講，不用再翻譯一次。';
+        }, 4000);
+      }, function () {
+        st.innerHTML = '<span style="color:var(--danger);font-weight:600;">自動複製失敗。</span>請長按下面的文字全選複製：' +
+          '<textarea class="text-input" rows="6" readonly>' + escapeHtml(text) + '</textarea>';
+      });
+    });
+
+    var readBtn = document.getElementById('copyReadBtn');
+    if (readBtn) {
+      readBtn.addEventListener('click', function () {
+        var st = document.getElementById('readStatus');
+        var text = buildReadingPrompt(scores);
+        copyToClipboard(text, function () {
+          st.textContent = '已複製！記得先改「我感興趣的主題」那一行。';
+          setTimeout(function () { st.textContent = ''; }, 5000);
+        }, function () {
+          st.innerHTML = '<span style="color:var(--danger);">複製失敗</span>' +
+            '<textarea class="text-input" rows="6" readonly>' + escapeHtml(text) + '</textarea>';
+        });
+      });
+    }
+
+    wireNav();
+  }
+
+  renderStep();
+})();
+</script>
